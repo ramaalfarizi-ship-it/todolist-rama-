@@ -1,0 +1,54 @@
+import os
+
+def cetak_header(judul):
+    print("\n" + "="*50)
+    print(f"{judul:^50}")
+    print("="*50)
+
+def simpan_ke_file(data):
+    nama_file = f"ulasan_{data['judul'].replace(' ', '_').lower()}.txt"
+    with open(nama_file, "w", encoding="utf-8") as f:
+        f.write(f"HASIL ULASAN FILM: {data['judul']}\n")
+        f.write(f"Penulis: {data['penulis']}\n")
+        f.write("-" * 30 + "\n")
+        f.write(f"ORIENTASI:\n{data['orientasi']}\n\n")
+        f.write(f"TAFSIRAN:\n{data['tafsiran']}\n\n")
+        f.write(f"EVALUASI:\n{data['evaluasi']}\n\n")
+        f.write(f"RANGKUMAN:\n{data['rangkuman']}\n")
+    return nama_file
+
+def main():
+    cetak_header("SISTEM MANAJEMEN ULASAN FILM")
+    
+    # Menampung data dalam Dictionary
+    ulasan = {}
+    
+    # Proses Input
+    ulasan['judul'] = input("Masukkan Judul Film      : ")
+    ulasan['penulis'] = input("Nama Anda (Penulis)      : ")
+    
+    print("\n--- Silahkan Isi Struktur Teks ---")
+    ulasan['orientasi'] = input("1. Masukkan Orientasi    : ")
+    ulasan['tafsiran']  = input("2. Masukkan Tafsiran     : ")
+    ulasan['evaluasi']  = input("3. Masukkan Evaluasi     : ")
+    ulasan['rangkuman'] = input("4. Masukkan Rangkuman    : ")
+    
+    # Menampilkan Preview di Layar
+    cetak_header("PREVIEW ULASAN")
+    for kunci, isi in ulasan.items():
+        print(f"[{kunci.upper()}]")
+        print(f"{isi}\n")
+    
+    # Opsi Simpan File
+    konfirmasi = input("Simpan hasil ke file .txt? (y/n): ").lower()
+    if konfirmasi == 'y':
+        file_saved = simpan_ke_file(ulasan)
+        print(f"\nBerhasil! File tersimpan dengan nama: {file_saved}")
+    else:
+        print("\nData tidak disimpan ke file.")
+
+    print("\nProgram selesai. Semangat belajarnya!")
+
+if __name__ == "__main__":
+    main()
+    
